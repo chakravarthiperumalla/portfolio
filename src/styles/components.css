@@ -1,0 +1,1154 @@
+/* Section-level styling. Tokens only — no raw colour or font values below. */
+
+/* ==================================================================
+   Masthead · N6 newspaper masthead + scroll-anchored link rail
+   ================================================================== */
+
+.railnav {
+  position: sticky;
+  top: 0;
+  padding-block: var(--space-2xs);
+  z-index: var(--z-sticky);
+  background: color-mix(in oklab, var(--color-paper) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: var(--rule-hair) solid transparent;
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+.railnav[data-pinned="true"] {
+  border-bottom-color: var(--color-rule);
+}
+
+/* The rail scrolls as one row on narrow screens, so no link is ever clipped
+   behind another. The mask makes the overflow legible instead of accidental. */
+.railnav__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 52px;
+  padding-block: var(--space-2xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.railnav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.railnav__list {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 48rem) {
+  .railnav__list {
+    margin-inline-start: auto;
+  }
+}
+
+.railnav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  border-bottom: var(--rule-heavy) solid transparent;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+
+.railnav__link--accent {
+  color: var(--color-accent-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .railnav__link:hover {
+    color: var(--color-ink-strong);
+    border-bottom-color: var(--color-accent);
+  }
+}
+
+/* ==================================================================
+   Hero · the poster fold
+   One oversized condensed word, the subject cut out in front of it.
+   ================================================================== */
+
+.hero {
+  padding-block: var(--space-lg) var(--space-2xl);
+  overflow: visible;
+}
+
+/* The poster word. Sized in vw so twelve Anton capitals span the viewport;
+   the page itself is clipped at the root, so the bleed never scrolls. */
+.hero__poster {
+  font-family: var(--font-display);
+  font-size: var(--text-poster);
+  font-weight: 400;
+  line-height: 0.78;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  color: var(--color-ink-strong);
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  margin-bottom: var(--space-lg);
+}
+
+.hero__body {
+  position: relative;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.hero__greeting {
+  color: var(--color-accent-ink);
+}
+
+/* The typed role line. Sans, not Anton: the poster word above already carries
+   the condensed register, and repeating it here reads as an echo. A fixed
+   min-height stops the layout jumping as the string types and deletes. */
+.roles {
+  margin-top: var(--space-2xs);
+  min-height: 1.14em;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 3.4vw, 2.375rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  color: var(--color-accent-ink);
+  overflow-wrap: anywhere;
+}
+
+.roles__caret {
+  display: inline-block;
+  width: 0.06em;
+  height: 0.86em;
+  margin-inline-start: 0.06em;
+  vertical-align: -0.08em;
+  background: var(--color-accent);
+  animation: caret 1s steps(1, end) infinite;
+}
+
+@keyframes caret {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roles__caret {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+.hero__statement {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.028em;
+  color: var(--color-ink-strong);
+  max-width: 20ch;
+}
+
+.hero__lede {
+  margin-top: var(--space-md);
+  font-size: var(--text-base);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  list-style: none;
+  margin: var(--space-md) 0 0;
+  padding: 0;
+}
+
+/* ---- portrait: cut-out subject on an accent disc ---- */
+
+.hero__aside {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* The portrait rises into the poster word, as in both references. */
+.portrait {
+  position: relative;
+  margin: 0;
+  display: grid;
+  place-items: end center;
+  isolation: isolate;
+}
+
+.portrait__disc {
+  position: absolute;
+  z-index: var(--z-base);
+  inset-inline: 14%;
+  top: 2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-accent-wash);
+}
+
+.portrait__img,
+.portrait__fallback {
+  position: relative;
+  z-index: var(--z-raised);
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.portrait__fallback {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 5;
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  letter-spacing: 0.04em;
+  color: var(--color-neutral);
+  background: var(--color-paper-2);
+}
+
+/* The rotating ring badge from the second reference. */
+.portrait__badge {
+  position: absolute;
+  z-index: var(--z-raised);
+  inset-inline-start: -2%;
+  bottom: 3%;
+  display: grid;
+  place-items: center;
+  width: 7.25rem;
+  height: 7.25rem;
+  border-radius: 50%;
+  border: var(--rule-hair) solid var(--color-accent);
+  background: var(--color-paper);
+  overflow: hidden;
+}
+
+.portrait__badge-text {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-accent-ink);
+  text-align: center;
+  line-height: 1.4;
+  max-width: 5.75rem;
+}
+
+/* ---- meta stack ---- */
+
+.meta {
+  margin: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.meta__row {
+  display: grid;
+  gap: var(--space-3xs);
+  padding-block: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.meta__key {
+  color: var(--color-neutral);
+}
+
+.meta__value {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+/* ---- stack strip ---- */
+
+.stackstrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-md);
+  list-style: none;
+  margin: var(--space-xl) 0 0;
+  padding-top: var(--space-md);
+  border-top: var(--rule-heavy) solid var(--color-ink-strong);
+}
+
+.stackstrip__item {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    padding-block: var(--space-xl) var(--space-3xl);
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-2xl);
+  }
+
+  /* Only the portrait is lifted, and only far enough to overlap the lower
+     half of the poster word — the prose below it stays clear. */
+  .hero__aside {
+    margin-top: -10.5rem;
+  }
+
+  .portrait__img,
+  .portrait__fallback {
+    max-width: 21rem;
+  }
+}
+
+/* ==================================================================
+   Section heads · two-tone, stacked
+   ================================================================== */
+
+.sechead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.sechead__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  line-height: 0.94;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+}
+
+.sechead__lead {
+  color: var(--color-ink-strong);
+}
+
+.sechead__trail {
+  color: var(--color-accent);
+}
+
+.sechead__lede {
+  margin-top: var(--space-md);
+}
+
+.sechead__aside {
+  justify-self: start;
+}
+
+@media (min-width: 60rem) {
+  .sechead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2xl);
+  }
+
+  .sechead__aside {
+    justify-self: end;
+    padding-bottom: var(--space-xs);
+  }
+}
+
+/* ==================================================================
+   Section scaffolding
+   ================================================================== */
+
+.section {
+  padding-block: var(--space-3xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.section__title {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.028em;
+}
+
+.section__lede {
+  margin-top: var(--space-md);
+}
+
+@media (min-width: 60rem) {
+  .section {
+    padding-block: var(--space-4xl);
+  }
+
+  .section__title {
+    font-size: var(--text-3xl);
+  }
+}
+
+/* ==================================================================
+   Practice · claim / evidence list
+   ================================================================== */
+
+.practice {
+  margin: var(--space-2xl) 0 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.practice__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.practice__claim {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--color-ink-strong);
+}
+
+.practice__num {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.practice__detail {
+  margin: 0;
+}
+
+.practice__evidence {
+  margin-top: var(--space-xs);
+  color: var(--color-accent-ink);
+}
+
+@media (min-width: 60rem) {
+  .practice__row {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--space-2xl);
+    padding-block: var(--space-xl);
+  }
+}
+
+/* ==================================================================
+   Projects · alternating diptych rows
+   ================================================================== */
+
+.projects {
+  margin-top: var(--space-xl);
+}
+
+.project__rule {
+  margin-block: var(--space-2xl);
+}
+
+.project:first-child .project__rule {
+  margin-top: var(--space-lg);
+}
+
+.project__grid {
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .project__grid {
+    align-items: center;
+  }
+}
+
+.project__num {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.project__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 0.98;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+}
+
+.project__tagline {
+  margin-top: var(--space-xs);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 500;
+  color: var(--color-accent-ink);
+  letter-spacing: -0.012em;
+}
+
+.project__blurb {
+  margin-top: var(--space-md);
+}
+
+.project__tech {
+  margin-top: var(--space-lg);
+}
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+.project__toggle {
+  border: 0;
+  background: none;
+  padding: 2px 0;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+@media (min-width: 60rem) {
+  .project__num {
+    font-size: var(--text-3xl);
+  }
+}
+
+/* ==================================================================
+   Case study disclosure
+   ================================================================== */
+
+.case {
+  display: grid;
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+  padding: var(--space-xl) 0 var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.case__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xl);
+}
+
+.case__heading {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.case__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 78ch;
+}
+
+.case__list > li {
+  position: relative;
+  padding-inline-start: var(--space-lg);
+  color: var(--color-muted);
+}
+
+.case__list > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.75em;
+  width: 0.625rem;
+  height: var(--rule-hair);
+  background: var(--color-accent);
+}
+
+.case__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+@media (min-width: 60rem) {
+  .case__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-2xl);
+  }
+
+  .case__list {
+    display: block;
+    max-width: none;
+    columns: 2;
+    column-gap: var(--space-2xl);
+  }
+
+  .case__list > li {
+    break-inside: avoid;
+    margin-bottom: var(--space-sm);
+  }
+}
+
+/* ==================================================================
+   Architecture diagram · hand-built, explanatory
+   ================================================================== */
+
+.diagram {
+  margin: 0;
+  padding: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-md);
+  background: var(--color-paper-2);
+}
+
+.diagram__lanes {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+/* Wide viewports read the lanes in two columns so the pipeline stays beside
+   the prose it explains instead of running twice its height. */
+@media (min-width: 60rem) {
+  .diagram__lanes {
+    display: block;
+    columns: 2;
+    column-gap: var(--space-md);
+  }
+
+  .diagram__lane {
+    break-inside: avoid;
+    margin-bottom: var(--space-lg);
+  }
+
+  .diagram__lane:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.diagram__lane-caption {
+  margin-bottom: var(--space-xs);
+}
+
+.diagram__nodes {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+/* One border per level: the figure is the container, so a node is defined by
+   its rail and its surface, not by a second box drawn inside the first. */
+.diagram__node {
+  position: relative;
+  padding: var(--space-xs) var(--space-sm);
+  padding-inline-start: var(--space-md);
+  border: 0;
+  border-inline-start: var(--rule-heavy) solid var(--color-rule-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-paper);
+}
+
+/* The rail continues through the gap, so consecutive nodes read as one flow. */
+.diagram__node + .diagram__node::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--rule-heavy) * -1);
+  top: calc(var(--space-xs) * -1);
+  width: var(--rule-heavy);
+  height: var(--space-xs);
+  background: var(--color-rule-strong);
+}
+
+.diagram__node[data-kind="edge"] {
+  border-inline-start-color: var(--color-accent);
+  background: var(--color-accent-wash);
+}
+
+.diagram__node[data-kind="model"] {
+  border-inline-start-color: var(--color-accent);
+  border-inline-start-style: double;
+  border-inline-start-width: 5px;
+}
+
+.diagram__node[data-kind="store"] {
+  border-inline-start-style: dashed;
+  border-inline-start-width: 4px;
+}
+
+.diagram__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--color-ink-strong);
+  overflow-wrap: anywhere;
+}
+
+.diagram__note {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.diagram__caption {
+  margin-top: var(--space-lg);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+/* ==================================================================
+   Repositories · live GitHub figures
+   ================================================================== */
+
+.repos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: var(--space-2xl) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.repo {
+  padding-block: var(--space-lg);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.repo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+.repo__title {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.repo__link {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% var(--rule-hair);
+  transition: background-size var(--dur-short) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .repo__link:hover {
+    background-size: 100% var(--rule-hair);
+  }
+}
+
+.repo__link:focus-visible {
+  background-size: 100% var(--rule-hair);
+}
+
+.repo__blurb {
+  margin-top: var(--space-sm);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.repo__tech {
+  margin-top: var(--space-sm);
+}
+
+.repo__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+  color: var(--color-neutral);
+}
+
+.repo__stats > span + span::before {
+  content: "\00b7";
+  margin-inline-end: var(--space-sm);
+  color: var(--color-rule-strong);
+}
+
+.repos__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.repos__note {
+  color: var(--color-neutral);
+}
+
+@media (min-width: 60rem) {
+  .repos {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-2xl);
+  }
+
+  .repo {
+    padding-block: var(--space-xl);
+  }
+}
+
+/* ==================================================================
+   Record · skills spec sheet, experience, education, certifications
+   ================================================================== */
+
+.spec {
+  width: 100%;
+  margin-top: var(--space-2xl);
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.spec__row {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.spec__row:last-child {
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.spec__key {
+  display: block;
+  padding-block: var(--space-md) var(--space-2xs);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--color-ink-strong);
+  text-align: start;
+  white-space: normal;
+}
+
+.spec__value {
+  display: block;
+  padding-block: 0 var(--space-md);
+}
+
+.spec__item {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+@media (min-width: 60rem) {
+  .spec__key {
+    display: table-cell;
+    width: 16rem;
+    padding-block: var(--space-lg);
+    padding-inline-end: var(--space-xl);
+    vertical-align: baseline;
+  }
+
+  .spec__value {
+    display: table-cell;
+    padding-block: var(--space-lg);
+    vertical-align: baseline;
+  }
+}
+
+.record__grid {
+  margin-top: var(--space-3xl);
+  align-items: start;
+}
+
+.record__heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-xl);
+  letter-spacing: 0.006em;
+  text-transform: uppercase;
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule-strong);
+}
+
+.record__heading--spaced {
+  margin-top: var(--space-2xl);
+}
+
+.entry {
+  margin-top: var(--space-lg);
+}
+
+.entry__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+}
+
+.entry__title {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--color-ink-strong);
+}
+
+.entry__period {
+  color: var(--color-neutral);
+}
+
+.entry__org {
+  margin-top: var(--space-3xs);
+  font-size: var(--text-sm);
+  color: var(--color-accent-ink);
+}
+
+.entry__result {
+  margin-top: var(--space-xs);
+  color: var(--color-muted);
+}
+
+.entry__points {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry__points > li {
+  position: relative;
+  padding-inline-start: var(--space-lg);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.entry__points > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.7em;
+  width: 0.625rem;
+  height: var(--rule-hair);
+  background: var(--color-accent);
+}
+
+.creds {
+  display: grid;
+  gap: 0;
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.creds__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2xs) var(--space-md);
+  padding-block: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.creds__title {
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.creds__issuer {
+  color: var(--color-neutral);
+}
+
+/* ==================================================================
+   Contact
+   ================================================================== */
+
+.contact {
+  padding-bottom: var(--space-2xl);
+}
+
+.contact__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 7vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+  max-width: 16ch;
+}
+
+.contact__title em {
+  font-style: normal;
+  color: var(--color-accent);
+}
+
+.contact__lede {
+  margin-top: var(--space-lg);
+}
+
+.channels {
+  margin: var(--space-2xl) 0 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.channels__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3xs);
+  padding-block: var(--space-md);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.channels__key {
+  color: var(--color-neutral);
+}
+
+.channels__value {
+  margin: 0;
+  min-width: 0;
+}
+
+/* Contact values are data, not calls to action — they wrap, and they carry a
+   drawn underline rather than the arrow affordance used elsewhere. */
+.channels .channels__link {
+  display: inline;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-ink-strong);
+  background-size: 100% var(--rule-hair);
+  background-image: linear-gradient(var(--color-rule-strong), var(--color-rule-strong));
+  transition: color var(--dur-micro) var(--ease-out);
+}
+
+.channels .channels__link::after {
+  content: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .channels .channels__link:hover {
+    color: var(--color-accent-ink);
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  }
+}
+
+.contact__resume {
+  margin-top: var(--space-2xl);
+}
+
+/* The closing photo. Kept framed with its own dark ground rather than cut out:
+   a second silhouette would echo the hero, and the dark block gives the last
+   section weight against the cream. */
+.contact__grid {
+  align-items: start;
+}
+
+.contact__figure {
+  margin: 0;
+}
+
+.contact__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 28%;
+  border-radius: var(--radius-md);
+  background: var(--color-paper-3);
+}
+
+@media (min-width: 60rem) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    align-items: center;
+  }
+
+  .contact__figure {
+    max-width: 24rem;
+    margin-inline-start: auto;
+  }
+
+  .contact__photo {
+    aspect-ratio: 3 / 4;
+  }
+}
+
+@media (min-width: 40rem) {
+  .channels__row {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: baseline;
+  }
+}
+
+/* ==================================================================
+   Footer · Ft2 inline single line
+   ================================================================== */
+
+.foot {
+  padding-block: var(--space-lg) var(--space-2xl);
+}
+
+.foot__line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-sm);
+  padding-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-neutral);
+}
