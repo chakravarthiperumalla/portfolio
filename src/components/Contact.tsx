@@ -43,8 +43,9 @@ export function Contact() {
             Let’s build <em>something that holds up.</em>
           </h2>
           <p className="lede contact__lede">
-            Open to Full Stack, AI and DevOps engineering roles, and to interesting problems in
-            any of the three. The fastest route is email; everything else below works too.
+            Available for freelance web and app development. Tell me what the business needs to
+            do and I will tell you what it takes. The fastest route is a call; everything else
+            below works too.
           </p>
 
           <dl className="channels">
@@ -66,9 +67,9 @@ export function Contact() {
             ))}
           </dl>
 
-          <p className="contact__resume">
-            <a className="chip chip--primary" href={profile.resumePath} download>
-              Download résumé
+          <p className="contact__cta">
+            <a className="chip chip--primary" href={`mailto:${profile.email}`}>
+              Email me about a project
             </a>
           </p>
         </div>

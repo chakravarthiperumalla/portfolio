@@ -9,10 +9,10 @@ type Props = {
 }
 
 /**
- * One diptych row per project: the narrative on one side, the architecture on
- * the other, with direction alternating down the page. The full case study
- * opens in place rather than on a separate route, so a recruiter never leaves
- * the document.
+ * One diptych row per client site: the narrative on one side, the architecture
+ * on the other, with direction alternating down the page. The full case study
+ * opens in place rather than on a separate route, so a prospective client never
+ * leaves the document.
  */
 export function ProjectRow({ project, index }: Props) {
   const ref = useReveal<HTMLElement>()
@@ -32,6 +32,7 @@ export function ProjectRow({ project, index }: Props) {
           <h3 className="project__name" id={`${project.id}-name`}>
             {project.name}
           </h3>
+          <p className="tag project__domain">{project.domain}</p>
           <p className="project__tagline">{project.tagline}</p>
           <p className="prose project__blurb">{project.blurb}</p>
 
@@ -53,13 +54,8 @@ export function ProjectRow({ project, index }: Props) {
             >
               {open ? 'Close the case study' : 'Read the case study'}
             </button>
-            <a
-              className="link"
-              href={project.repo}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              Source on GitHub
+            <a className="link" href={project.site} target="_blank" rel="noreferrer noopener">
+              Visit {project.domain}
             </a>
           </div>
         </div>
@@ -106,19 +102,9 @@ export function ProjectRow({ project, index }: Props) {
             </div>
 
             <p className="case__links">
-              <a className="link" href={project.repo} target="_blank" rel="noreferrer noopener">
-                Repository
+              <a className="link" href={project.site} target="_blank" rel="noreferrer noopener">
+                Visit {project.domain}
               </a>
-              {project.relatedRepo ? (
-                <a
-                  className="link"
-                  href={project.relatedRepo.url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  {project.relatedRepo.label}
-                </a>
-              ) : null}
             </p>
           </div>
         </div>

@@ -228,7 +228,7 @@
   position: relative;
   z-index: var(--z-raised);
   width: 100%;
-  max-width: 17rem;
+  max-width: 19.5rem;
   height: auto;
   margin-inline: auto;
 }
@@ -275,29 +275,37 @@
   max-width: 5.75rem;
 }
 
-/* ---- meta stack ---- */
+/* ---- scorecard: the two figures under the photograph ---- */
 
-.meta {
-  margin: 0;
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.meta__row {
+.scorecard {
   display: grid;
-  gap: var(--space-3xs);
-  padding-block: var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.meta__key {
-  color: var(--color-neutral);
-}
-
-.meta__value {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
   margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.45;
-  color: var(--color-ink);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-heavy) solid var(--color-ink-strong);
+}
+
+/* dt precedes dd in the markup, as a description list requires; the column
+   is reversed so the number still reads before its label. */
+.scorecard__cell {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-3xs);
+}
+
+.scorecard__value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  line-height: 0.88;
+  letter-spacing: 0.004em;
+  color: var(--color-accent);
+}
+
+.scorecard__label {
+  color: var(--color-muted);
 }
 
 /* ---- stack strip ---- */
@@ -340,7 +348,7 @@
 
   .portrait__img,
   .portrait__fallback {
-    max-width: 21rem;
+    max-width: 24rem;
   }
 }
 
@@ -417,58 +425,6 @@
 
   .section__title {
     font-size: var(--text-3xl);
-  }
-}
-
-/* ==================================================================
-   Practice · claim / evidence list
-   ================================================================== */
-
-.practice {
-  margin: var(--space-2xl) 0 0;
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.practice__row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-xs);
-  padding-block: var(--space-lg);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.practice__claim {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-sm);
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.018em;
-  color: var(--color-ink-strong);
-}
-
-.practice__num {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  line-height: 1;
-  color: var(--color-accent);
-}
-
-.practice__detail {
-  margin: 0;
-}
-
-.practice__evidence {
-  margin-top: var(--space-xs);
-  color: var(--color-accent-ink);
-}
-
-@media (min-width: 60rem) {
-  .practice__row {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: var(--space-2xl);
-    padding-block: var(--space-xl);
   }
 }
 
@@ -752,268 +708,6 @@
 }
 
 /* ==================================================================
-   Repositories · live GitHub figures
-   ================================================================== */
-
-.repos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  margin: var(--space-2xl) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.repo {
-  padding-block: var(--space-lg);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.repo__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-xs) var(--space-sm);
-}
-
-.repo__title {
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.repo__link {
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% var(--rule-hair);
-  transition: background-size var(--dur-short) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .repo__link:hover {
-    background-size: 100% var(--rule-hair);
-  }
-}
-
-.repo__link:focus-visible {
-  background-size: 100% var(--rule-hair);
-}
-
-.repo__blurb {
-  margin-top: var(--space-sm);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-}
-
-.repo__tech {
-  margin-top: var(--space-sm);
-}
-
-.repo__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-sm);
-  margin-top: var(--space-sm);
-  color: var(--color-neutral);
-}
-
-.repo__stats > span + span::before {
-  content: "\00b7";
-  margin-inline-end: var(--space-sm);
-  color: var(--color-rule-strong);
-}
-
-.repos__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-md);
-  margin-top: var(--space-lg);
-}
-
-.repos__note {
-  color: var(--color-neutral);
-}
-
-@media (min-width: 60rem) {
-  .repos {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-2xl);
-  }
-
-  .repo {
-    padding-block: var(--space-xl);
-  }
-}
-
-/* ==================================================================
-   Record · skills spec sheet, experience, education, certifications
-   ================================================================== */
-
-.spec {
-  width: 100%;
-  margin-top: var(--space-2xl);
-  border-collapse: collapse;
-  text-align: start;
-}
-
-.spec__row {
-  border-top: var(--rule-hair) solid var(--color-rule);
-}
-
-.spec__row:last-child {
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.spec__key {
-  display: block;
-  padding-block: var(--space-md) var(--space-2xs);
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  font-weight: 600;
-  letter-spacing: -0.012em;
-  color: var(--color-ink-strong);
-  text-align: start;
-  white-space: normal;
-}
-
-.spec__value {
-  display: block;
-  padding-block: 0 var(--space-md);
-}
-
-.spec__item {
-  font-size: var(--text-sm);
-  color: var(--color-muted);
-}
-
-@media (min-width: 60rem) {
-  .spec__key {
-    display: table-cell;
-    width: 16rem;
-    padding-block: var(--space-lg);
-    padding-inline-end: var(--space-xl);
-    vertical-align: baseline;
-  }
-
-  .spec__value {
-    display: table-cell;
-    padding-block: var(--space-lg);
-    vertical-align: baseline;
-  }
-}
-
-.record__grid {
-  margin-top: var(--space-3xl);
-  align-items: start;
-}
-
-.record__heading {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: var(--text-xl);
-  letter-spacing: 0.006em;
-  text-transform: uppercase;
-  padding-bottom: var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule-strong);
-}
-
-.record__heading--spaced {
-  margin-top: var(--space-2xl);
-}
-
-.entry {
-  margin-top: var(--space-lg);
-}
-
-.entry__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-}
-
-.entry__title {
-  font-family: var(--font-body);
-  font-size: var(--text-md);
-  font-weight: 600;
-  letter-spacing: -0.018em;
-  color: var(--color-ink-strong);
-}
-
-.entry__period {
-  color: var(--color-neutral);
-}
-
-.entry__org {
-  margin-top: var(--space-3xs);
-  font-size: var(--text-sm);
-  color: var(--color-accent-ink);
-}
-
-.entry__result {
-  margin-top: var(--space-xs);
-  color: var(--color-muted);
-}
-
-.entry__points {
-  display: grid;
-  gap: var(--space-sm);
-  margin: var(--space-md) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.entry__points > li {
-  position: relative;
-  padding-inline-start: var(--space-lg);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--color-muted);
-}
-
-.entry__points > li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.7em;
-  width: 0.625rem;
-  height: var(--rule-hair);
-  background: var(--color-accent);
-}
-
-.creds {
-  display: grid;
-  gap: 0;
-  margin: var(--space-lg) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.creds__item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2xs) var(--space-md);
-  padding-block: var(--space-sm);
-  border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.creds__title {
-  font-size: var(--text-sm);
-  color: var(--color-ink);
-}
-
-.creds__issuer {
-  color: var(--color-neutral);
-}
-
-/* ==================================================================
    Contact
    ================================================================== */
 
@@ -1088,7 +782,7 @@
   }
 }
 
-.contact__resume {
+.contact__cta {
   margin-top: var(--space-2xl);
 }
 
@@ -1151,4 +845,98 @@
   padding-top: var(--space-md);
   font-size: var(--text-sm);
   color: var(--color-neutral);
+}
+
+/* ==================================================================
+   Services · what I can be hired to do
+   ================================================================== */
+
+.services {
+  margin-top: var(--space-2xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding-block: var(--space-xl);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+
+.service__num {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.service__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+  line-height: 0.98;
+  letter-spacing: 0.004em;
+  text-transform: uppercase;
+}
+
+.service__summary {
+  margin-top: var(--space-md);
+}
+
+.service__list {
+  display: grid;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 78ch;
+}
+
+.service__list > li {
+  position: relative;
+  padding-inline-start: var(--space-lg);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--color-muted);
+}
+
+.service__list > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.7em;
+  width: 0.625rem;
+  height: var(--rule-hair);
+  background: var(--color-accent);
+}
+
+@media (min-width: 60rem) {
+  .service {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-2xl);
+    padding-block: var(--space-2xl);
+  }
+
+  .service__num {
+    font-size: var(--text-3xl);
+  }
+
+  .service__list {
+    columns: 2;
+    column-gap: var(--space-2xl);
+    display: block;
+    max-width: none;
+  }
+
+  .service__list > li {
+    break-inside: avoid;
+    margin-bottom: var(--space-sm);
+  }
+}
+
+/* The live domain, set in the machine register directly under the name. */
+.project__domain {
+  margin-top: var(--space-2xs);
+  color: var(--color-accent-ink);
 }

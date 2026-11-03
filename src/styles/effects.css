@@ -1,6 +1,6 @@
 /*
- * Scroll-driven effects: logo mark, parallax, projects progress, the technology
- * marquee, and the horizontal skills track.
+ * Scroll-driven effects and the opening curtain: the preloader, the poster
+ * name, the logo mark, parallax and the projects progress rail.
  *
  * Everything here is built on CSS scroll-driven animations (`animation-timeline`)
  * rather than scroll listeners, so nothing runs on the main thread during a
@@ -148,102 +148,139 @@
   }
 }
 
+
 /* ==================================================================
-   Technology marquee · right to left, above the skills
+   Preloader · the opening curtain
+   Every technology mark on the site drifts inward and lands on the logo.
+   The curtain is a real loading screen — it holds until the fonts and the
+   portrait have arrived — and it lifts by fading, never by jumping.
    ================================================================== */
 
-/* The strip opens the section, so it sits flush with the section's top rule. */
-.marquee {
-  margin-top: calc(var(--space-4xl) * -1);
-  margin-bottom: var(--space-3xl);
-  padding-block: var(--space-lg);
-  border-block: var(--rule-hair) solid var(--color-rule);
-  overflow: hidden;
-  /* fade the ends so items enter and leave rather than popping at the edge */
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 6rem,
-    black calc(100% - 6rem),
-    transparent
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 6rem,
-    black calc(100% - 6rem),
-    transparent
-  );
+.preload {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-curtain);
+  display: grid;
+  place-items: center;
+  background: var(--color-paper);
+  transition:
+    opacity var(--dur-long) var(--ease-out),
+    visibility var(--dur-long) var(--ease-out);
 }
 
-.marquee__track {
-  display: flex;
-  width: max-content;
+.preload[data-lifting="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preload__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.preload__centre {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--color-ink-strong);
+}
+
+/* The logo is the destination: it resolves as the marks arrive on it. */
+.preload__logo {
+  width: clamp(3.25rem, 8vw, 5.5rem);
+  height: clamp(3.25rem, 8vw, 5.5rem);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .marquee__track {
-    animation: marquee-slide 46s linear infinite;
+  .preload__logo {
+    animation: curtain-logo 2.6s var(--ease-out) both;
   }
 
-  /* The track holds the list twice, so travelling exactly -50% lands the
-     second copy where the first began — a seamless loop with no measuring. */
-  @keyframes marquee-slide {
-    from {
-      transform: translate3d(0, 0, 0);
+  @keyframes curtain-logo {
+    0% {
+      opacity: 0;
+      transform: scale(0.72);
     }
-    to {
-      transform: translate3d(-50%, 0, 0);
+    58% {
+      opacity: 0.35;
     }
-  }
-
-  .marquee:hover .marquee__track,
-  .marquee:focus-within .marquee__track {
-    animation-play-state: paused;
+    100% {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
-/* Reduced motion: nothing moves, but the row stays readable and swipeable. */
-@media (prefers-reduced-motion: reduce) {
-  .marquee {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+.preload__rail {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  translate: -50% 0;
+  width: min(14rem, 42vw);
+  height: var(--rule-heavy);
+  background: var(--color-rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
 
-  .marquee::-webkit-scrollbar {
+.preload__bar {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  transform-origin: left center;
+  scale: 0 1;
+}
+
+/* Reduced motion gets no drift and no swarm — the curtain is a plain panel
+   that lifts as soon as the assets are in, which is the whole point of it. */
+@media (prefers-reduced-motion: reduce) {
+  .preload__canvas,
+  .preload__rail {
     display: none;
   }
 }
 
-.marquee__list {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2xl);
-  list-style: none;
-  margin: 0;
-  padding-inline: var(--space-xl) 0;
+/* ==================================================================
+   Poster name · letter-by-letter arrival
+   The letters stay real Anton text — see PosterName.tsx for why they are not
+   a text mesh. They wait for the curtain to lift before performing.
+   ================================================================== */
+
+.poster {
+  display: inline-block;
 }
 
-.marquee__item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-sm);
-  white-space: nowrap;
+.poster__letter {
+  display: inline-block;
+  color: var(--color-ink-strong);
+  will-change: transform, opacity;
 }
 
-.marquee__glyph {
-  width: 1.5rem;
-  height: 1.5rem;
-  flex: none;
-  fill: var(--color-ink-strong);
+/* Hidden only while the shell has explicitly said "not ready". If the script
+   never runs, the attribute is absent and the name is simply there. */
+:root[data-ready="false"] .poster__letter {
+  opacity: 0;
 }
 
-.marquee__name {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ready="true"] .poster__letter {
+    animation: poster-rise 820ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 42ms);
+  }
 
+  /* Rises from under its own baseline, slightly over-tall, and settles. */
+  @keyframes poster-rise {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.26em, 0) scaleY(1.08);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

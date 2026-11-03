@@ -15,7 +15,7 @@ export function Footer() {
           <span aria-hidden="true">·</span>
           <span>{profile.location}</span>
           <span aria-hidden="true">·</span>
-          <span>Set in Newsreader and IBM Plex Sans</span>
+          <span>Set in Anton and IBM Plex Sans</span>
         </p>
       </div>
     </footer>

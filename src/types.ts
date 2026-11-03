@@ -15,7 +15,6 @@ export type Profile = {
   instagramHandle: string
   linkedin: string
   linkedinLabel: string
-  resumePath: string
   photoPath: string
   photoWebp: string
   contactPhoto: string
@@ -45,45 +44,34 @@ export type Architecture = {
 export type Project = {
   id: string
   name: string
+  /** The live domain, shown as the project's identity. */
+  domain: string
   tagline: string
   /** Short card-level description. */
   blurb: string
   problem: string
   solution: string
-  /** Bullet list of what is actually implemented. */
+  /** Bullet list of what is actually built. */
   features: string[]
   tech: string[]
   architecture: Architecture
   contribution: string
   /** Honest build state. Rendered verbatim. */
   status?: string
-  repo: string
-  demo?: string
-  relatedRepo?: { label: string; url: string }
+  /** The live site. Every project here has one — that is the point. */
+  site: string
 }
 
-export type Repo = {
-  name: string
+export type Service = {
+  id: string
   title: string
-  blurb: string
-  tech: string[]
-  url: string
+  /** What the client actually receives. */
+  summary: string
+  /** Concrete deliverables, not adjectives. */
+  includes: string[]
 }
 
-export type SkillGroup = {
-  heading: string
-  items: string[]
-}
-
-export type Role = {
-  title: string
-  org: string
-  period: string
-  points: string[]
-}
-
-export type Credential = {
-  title: string
-  issuer: string
-  note?: string
+export type Stat = {
+  value: string
+  label: string
 }

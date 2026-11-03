@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { heroMeta, hero, profile, stack } from '../data/profile'
+import { hero, heroStats, profile, stack } from '../data/profile'
+import { PosterName } from './ui/PosterName'
 import { RoleTyper } from './ui/RoleTyper'
 import { useReveal } from '../hooks/useReveal'
 
 /**
- * The poster fold, taken from the references: one enormous condensed word
- * running edge to edge, the subject cut out in front of it on an accent disc,
- * and everything else set small underneath.
+ * The poster fold: one enormous condensed name running edge to edge, the
+ * subject cut out in front of it on an accent disc, and the two figures that
+ * matter directly under the photograph.
  */
 export function Hero() {
   const ref = useReveal<HTMLElement>()
@@ -15,7 +16,7 @@ export function Hero() {
   return (
     <section className="hero reveal" id="top" ref={ref}>
       <p className="hero__poster parallax" aria-hidden="true">
-        {profile.posterWord}
+        <PosterName word={profile.posterWord} />
       </p>
 
       <div className="page hero__body">
@@ -28,33 +29,28 @@ export function Hero() {
             <p className="prose hero__lede">{hero.lede}</p>
 
             <div className="hero__actions">
-              <a className="chip chip--primary" href="#work">
-                View the work
+              <a className="chip chip--primary" href={`tel:${profile.phoneHref}`}>
+                Call me
               </a>
-              <a className="chip" href={profile.resumePath} download>
-                Download résumé
+              <a className="chip" href="#work">
+                See the work
+              </a>
+              <a className="chip" href="#contact">
+                Start a project
               </a>
             </div>
 
+            {/* The number itself is not set here — it lives in the contact
+                section. Up here it is an action, not a string to read off. */}
             <ul className="hero__links">
-              <li>
-                <a className="link" href={profile.github} target="_blank" rel="noreferrer noopener">
-                  GitHub
-                </a>
-              </li>
-              <li>
-                <a
-                  className="link"
-                  href={profile.linkedin}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  LinkedIn
-                </a>
-              </li>
               <li>
                 <a className="link" href={`mailto:${profile.email}`}>
                   Email
+                </a>
+              </li>
+              <li>
+                <a className="link" href={profile.github} target="_blank" rel="noreferrer noopener">
+                  GitHub
                 </a>
               </li>
             </ul>
@@ -73,7 +69,7 @@ export function Hero() {
                   <img
                     className="portrait__img"
                     src={profile.photoPath}
-                    alt={`${profile.name}, AI Engineer, Hyderabad`}
+                    alt={`${profile.name}, freelance web developer, Hyderabad`}
                     width={593}
                     height={1090}
                     /* LCP element — never lazy-loaded. */
@@ -84,15 +80,18 @@ export function Hero() {
                 </picture>
               )}
               <span className="portrait__badge" aria-hidden="true">
-                <span className="portrait__badge-text">Open to engineering roles</span>
+                <span className="portrait__badge-text">Available for freelance</span>
               </span>
             </figure>
 
-            <dl className="meta">
-              {heroMeta.map((entry) => (
-                <div className="meta__row" key={entry.key}>
-                  <dt className="label meta__key">{entry.key}</dt>
-                  <dd className="meta__value">{entry.value}</dd>
+            {/* The only thing under the photograph: two countable figures.
+                dt precedes dd as the spec requires; the cell reverses them
+                visually so the number reads first. */}
+            <dl className="scorecard">
+              {heroStats.map((stat) => (
+                <div className="scorecard__cell" key={stat.label}>
+                  <dt className="label scorecard__label">{stat.label}</dt>
+                  <dd className="scorecard__value tnum">{stat.value}</dd>
                 </div>
               ))}
             </dl>

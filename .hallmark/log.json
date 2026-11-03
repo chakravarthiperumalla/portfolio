@@ -1,0 +1,28 @@
+[
+  {
+    "date": "2026-08-21",
+    "genre": "editorial",
+    "macrostructure": "Split Studio",
+    "theme": "studied-DNA",
+    "theme_axes": "light / display-condensed / warm",
+    "vibe": "poster masthead, cut-out subject, one hot accent",
+    "studied": "image (two poster-style CV references supplied by the user)",
+    "nav": "N6 masthead, reduced to a label strip",
+    "footer": "Ft2 Inline single line",
+    "hero": "H2 Split Diptych under an oversized poster word",
+    "enrichment": "E-photography (background-removed portrait) + Tier-B architecture diagrams",
+    "brief": "P V R K Chakravarthi - AI Engineer personal portfolio"
+  },
+  {
+    "date": "2026-08-21",
+    "genre": "editorial",
+    "macrostructure": "Split Studio",
+    "theme": "Newsprint",
+    "theme_axes": "light / roman-serif / warm",
+    "nav": "N6 Newspaper masthead",
+    "footer": "Ft2 Inline single line",
+    "hero": "H2 Split Diptych",
+    "enrichment": "portrait + Tier-B architecture diagrams",
+    "brief": "P V R K Chakravarthi - AI Engineer personal portfolio (pre-study version)"
+  }
+]

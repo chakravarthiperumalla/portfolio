@@ -1,18 +1,29 @@
-import type { Profile } from '../types'
+import type { Profile, Service, Stat } from '../types'
 
-/** Every field here traces to the résumé or a public profile. Nothing invented. */
+/**
+ * Resolves a file in `public/` against the deployed base path.
+ *
+ * Vite rewrites root-absolute URLs it can see — in index.html and in CSS
+ * `url()` — but it cannot rewrite a string literal in a module. Left as plain
+ * "/portrait.png" these 404 the moment the site is served from anywhere but a
+ * domain root, which is exactly what a GitHub project page does (/portfolio/).
+ * BASE_URL already carries its trailing slash.
+ */
+const asset = (file: string) => `${import.meta.env.BASE_URL}${file}`
+
+/** Every field here traces to a real account or a shipped site. Nothing invented. */
 export const profile: Profile = {
   name: 'P V R K Chakravarthi',
   shortName: 'Chakravarthi',
   /** The poster word. Long enough to span the fold, and it is his own. */
   posterWord: 'Chakravarthi',
-  /** Typed one after another in the hero. Order is deliberate: strongest first. */
-  roles: ['Full Stack Developer', 'AI Engineer', 'DevOps Engineer'],
-  title: 'Full Stack Developer · AI Engineer · DevOps Engineer',
+  /** Typed one after another in the hero. */
+  roles: ['Freelance Web Developer', 'Full Stack Developer', 'App Developer'],
+  title: 'Freelance Web Developer',
   location: 'Hyderabad, India',
   email: 'perumalla.chakravarthi83@gmail.com',
-  phone: '+91 62817 96794',
-  phoneHref: '+916281796794',
+  phone: '+91 96182 27556',
+  phoneHref: '+919618227556',
   github: 'https://github.com/chakravarthiperumalla',
   githubUser: 'chakravarthiperumalla',
   instagram: 'https://www.instagram.com/chakravarthiperumalla/',
@@ -20,66 +31,67 @@ export const profile: Profile = {
   linkedin:
     'https://www.linkedin.com/in/perumalla-v-rama-kulasekhara-chakravarthi-1abb8a251',
   linkedinLabel: 'perumalla-v-rama-kulasekhara-chakravarthi',
-  resumePath: '/P-V-R-K-Chakravarthi-AI-Engineer.pdf',
-  photoPath: '/portrait-cutout.png',
-  photoWebp: '/portrait-cutout.webp',
-  contactPhoto: '/portrait-contact.jpg',
-  contactPhotoWebp: '/portrait-contact.webp',
+  photoPath: asset('portrait-cutout.png'),
+  photoWebp: asset('portrait-cutout.webp'),
+  contactPhoto: asset('portrait-contact.jpg'),
+  contactPhotoWebp: asset('portrait-contact.webp'),
 }
 
 export const hero = {
-  headline: 'I build systems that have to be right.',
-  lede: 'Full-stack applications with the REST services and schemas underneath them, LLM features you can trace back to a source, and the containers and pipelines that put both in front of a user.',
-  support:
-    'Computer Science graduate, trained as a Java full-stack engineer, now building end to end across all three — React and Spring Boot or FastAPI on the front, Generative AI in the middle, Docker and AWS underneath.',
+  headline: 'I build the website your business actually runs on.',
+  lede: 'Freelance web and app developer in Hyderabad. I take a business from a domain name to a live, working product — the public site, the dashboard behind it, the database, and the deployment that keeps it up.',
 }
 
 /**
- * The reference posters carry a meta stack beside the portrait. Theirs holds
- * invented tenure figures; this one holds only what the résumé states.
+ * The two figures under the portrait. Both are countable and both are on this
+ * page: two clients, two live sites. They go up when that stops being true.
  */
-export const heroMeta = [
-  { key: 'Builds', value: 'React · Spring Boot · FastAPI · LLM pipelines' },
-  { key: 'Ships on', value: 'Docker · CI/CD · AWS · Linux' },
-  { key: 'Foundation', value: 'B.Tech Computer Science · CGPA 8.9 / 10' },
-  { key: 'Certified', value: 'AWS Cloud Practitioner' },
-  { key: 'Based in', value: 'Hyderabad, India' },
-] as const
+export const heroStats: Stat[] = [
+  { value: '2', label: 'Satisfied clients' },
+  { value: '2', label: 'Projects delivered' },
+]
 
 /** The one-line stack strip under the fold. */
 export const stack = [
   'React',
-  'Java',
-  'Spring Boot',
-  'Python',
-  'FastAPI',
-  'LangGraph',
+  'TypeScript',
+  'Node',
+  'Hono',
+  'Prisma',
   'PostgreSQL',
+  'Cloudflare',
   'Docker',
-  'AWS',
 ] as const
 
 /**
- * One row per role, each naming the work that backs it. The evidence line is
- * the point: a role is only claimed here if a repository below demonstrates it.
+ * What a client can actually hire me for. Two services, because two is what I
+ * deliver end to end — a longer list would be a menu, not a commitment.
  */
-export const practice = [
+export const services: Service[] = [
   {
-    claim: 'Full Stack Developer',
-    detail:
-      'REST services, relational schemas, auth, and the React front ends on top of them. Spring Boot microservices behind an API gateway; FastAPI services with JWT and role-based access; an offline-first ledger that runs on one machine with no internet at all.',
-    evidence: 'TourEase · E-Book Hub · FeedLedger · KhataLedger Pro',
+    id: 'web',
+    title: 'Web Development',
+    summary:
+      'A complete website, not a template with your logo on it. The public pages, the admin side that your team logs into, the database underneath, and the deployment that keeps it online.',
+    includes: [
+      'Public marketing site, server-rendered so it loads fast and ranks',
+      'Staff dashboard and client portal with real roles and permissions',
+      'REST API, relational schema and migrations you can keep running',
+      'Content you can edit yourself — no developer needed for a price change',
+      'Domain, SSL, deployment pipeline and a staging environment',
+    ],
   },
   {
-    claim: 'AI Engineer',
-    detail:
-      'Retrieval you can trace to a source, agents that finish the task, and pipelines that deliver an artefact instead of a chat log. Section-aware chunking, hybrid dense + BM25 search, and a similarity floor that stops the model being called when the documents do not support an answer.',
-    evidence: 'Grounded Résumé & JD Assistant · Multi-Agent Assistant · Roadmap Generator',
+    id: 'app',
+    title: 'App Development',
+    summary:
+      'Product applications people sign into and use every day — accounts, uploads, messaging, payments and the privacy rules around them, built to survive real users rather than a demo.',
+    includes: [
+      'Accounts, OTP and password sign-in, sessions and recovery',
+      'File and photo uploads to private storage, never a public folder',
+      'In-app messaging, notifications and membership tiers',
+      'Payments and billing, with invoices that reconcile',
+      'Privacy controls enforced on the server, not just hidden in the UI',
+    ],
   },
-  {
-    claim: 'DevOps Engineer',
-    detail:
-      'The part that decides whether any of it reaches a user: containerised services, database migrations applied on start, a build that refuses to serve a stale client rather than showing a blank page, and a server bound to loopback until there is auth to justify opening it.',
-    evidence: 'AWS Certified Cloud Practitioner · Docker, CI/CD and Linux across the repositories',
-  },
-] as const
+]

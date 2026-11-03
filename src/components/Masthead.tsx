@@ -3,10 +3,8 @@ import { profile } from '../data/profile'
 import { Logo } from './ui/Logo'
 
 const sections = [
+  { href: '#services', label: 'Services' },
   { href: '#work', label: 'Work' },
-  { href: '#practice', label: 'Practice' },
-  { href: '#skills', label: 'Stack' },
-  { href: '#record', label: 'Record' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -46,8 +44,8 @@ export function Masthead() {
               </li>
             ))}
           </ul>
-          <a className="railnav__link railnav__link--accent" href={profile.resumePath} download>
-            Résumé
+          <a className="railnav__link railnav__link--accent" href="#contact">
+            Hire me
           </a>
         </div>
       </nav>

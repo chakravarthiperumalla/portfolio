@@ -16,7 +16,6 @@ repository figures are read live from GitHub's public API at page load.
 | `public/portrait-cutout.webp` · `.png` | The hero portrait with its background removed, cropped to the subject. WebP is served first; the PNG is the fallback, and a monogram tile is the fallback to that. |
 | `public/logo-mask.png` | The C monogram as a pure alpha mask. It is never drawn as an image — CSS masks `currentColor` through it, so one file recolours itself in light mode, dark mode and on hover. |
 | `public/favicon.svg` · `apple-touch-icon.png` | Generated from the same mask. The SVG carries a `prefers-color-scheme` rule so the mark stays visible against dark browser chrome. |
-| `public/P-V-R-K-Chakravarthi-AI-Engineer.pdf` | The résumé served by every download link. Replace this file whenever the résumé changes; the filename is referenced in `src/data/profile.ts`. |
 
 **Regenerating the cut-out** — if the source photo changes, run `rembg` over it and
 re-crop to the alpha bounding box, then export both formats:
