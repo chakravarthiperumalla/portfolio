@@ -258,9 +258,9 @@ export const products: Product[] = [
     tech: ['JavaScript', 'Supabase', 'Postgres RLS', 'Cloudflare Pages', 'Workers AI'],
     status: 'Live demo · concept product by PV Colab',
     image: {
-      webp: asset('smilecare-cover.webp'),
-      jpg: asset('smilecare-cover.jpg'),
-      alt: 'SmileCare home page: “Gentle dentistry, on your schedule” with a booked-visit card',
+      webp: asset('smilecare-mobile.webp'),
+      jpg: asset('smilecare-mobile.jpg'),
+      alt: 'SmileCare on a phone: “Gentle dentistry, on your schedule” with Book an appointment',
     },
     site: 'https://smilecare.pvcolab.com',
     siteLabel: 'smilecare.pvcolab.com',
@@ -281,5 +281,10 @@ export const products: Product[] = [
     ],
     tech: ['JavaScript', 'PWA', 'Service Worker', 'Node', 'LLM voice parsing', 'WhatsApp'],
     status: 'Working app · installable on any phone',
+    image: {
+      webp: asset('followup-mobile.webp'),
+      jpg: asset('followup-mobile.jpg'),
+      alt: 'FollowUp “Today” screen: three customers to message, money owed and one-tap WhatsApp reminders',
+    },
   },
 ]

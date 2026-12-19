@@ -2,49 +2,30 @@ import { products } from '../data/projects'
 import type { Product } from '../types'
 import { useReveal } from '../hooks/useReveal'
 import { SectionHead } from './ui/SectionHead'
-
-/** A follow-up conversation, sketched as chat bubbles. Decorative. */
-function ChatVisual() {
-  return (
-    <div className="pv pv--chat" aria-hidden="true">
-      <div className="pv__phone pv__phone--chat">
-        <span className="pv__bar">Today · 3 due</span>
-        <span className="pv__bubble pv__bubble--in">Ravi · ₹12,000 pending</span>
-        <span className="pv__bubble pv__bubble--out">నమస్తే రవి గారు 🙏</span>
-        <span className="pv__bubble pv__bubble--in pv__bubble--short">Quoted · call Fri</span>
-        <span className="pv__mic">🎙</span>
-      </div>
-    </div>
-  )
-}
+import { SplitText } from './ui/SplitText'
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const ref = useReveal<HTMLElement>()
 
   return (
     <article className="product reveal" ref={ref} aria-labelledby={`${product.id}-name`}>
-      <div className="product__visual">{product.image ? (
-          <figure className="browser">
-            <span className="browser__bar" aria-hidden="true">
-              <i /><i /><i />
-              <span className="browser__url">{product.siteLabel}</span>
-            </span>
-            <picture>
-              <source srcSet={product.image.webp} type="image/webp" />
-              <img
-                className="browser__shot"
-                src={product.image.jpg}
-                alt={product.image.alt}
-                width={1200}
-                height={750}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </figure>
-        ) : (
-          <ChatVisual />
-        )}</div>
+      <div className="product__visual">
+        <figure className="phone">
+          <span className="phone__island" aria-hidden="true" />
+          <picture>
+            <source srcSet={product.image.webp} type="image/webp" />
+            <img
+              className="phone__screen"
+              src={product.image.jpg}
+              alt={product.image.alt}
+              width={390}
+              height={844}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </figure>
+      </div>
 
       <div className="product__body">
         <p className="product__meta">
@@ -54,7 +35,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
           <span className="label">{product.category}</span>
         </p>
         <h3 className="product__name" id={`${product.id}-name`}>
-          {product.name}
+          <SplitText text={product.name} />
         </h3>
         <p className="product__tagline">{product.tagline}</p>
         <p className="prose product__blurb">{product.blurb}</p>

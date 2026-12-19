@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import type { Project } from '../types'
 import { useReveal } from '../hooks/useReveal'
 import { Diagram } from './ui/Diagram'
+import { SplitText } from './ui/SplitText'
 
 type Props = {
   project: Project
@@ -30,7 +31,7 @@ export function ProjectRow({ project, index }: Props) {
             {String(index + 1).padStart(2, '0')}
           </p>
           <h3 className="project__name" id={`${project.id}-name`}>
-            {project.name}
+            <SplitText text={project.name} />
           </h3>
           <p className="tag project__domain">{project.domain}</p>
           <p className="project__tagline">{project.tagline}</p>

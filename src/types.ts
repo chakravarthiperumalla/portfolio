@@ -74,8 +74,8 @@ export type Product = {
   tech: string[]
   /** Honest build state. Rendered verbatim. */
   status: string
-  /** Screenshot of the real product; without one the card draws its own sketch. */
-  image?: { webp: string; jpg: string; alt: string }
+  /** Phone screenshot of the real product, 390 × 844. */
+  image: { webp: string; jpg: string; alt: string }
   /** Live demo, when there is one. */
   site?: string
   siteLabel?: string

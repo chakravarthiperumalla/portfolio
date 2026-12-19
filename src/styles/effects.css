@@ -284,3 +284,147 @@
     }
   }
 }
+
+/* ==================================================================
+   Motion layer (motion.ts) · split headings, marquees, cursor, meter
+   ================================================================== */
+
+/* Each letter rises from behind its word's own mask. */
+.split__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.split__word + .split__word { margin-left: 0.24em; }
+
+.split__char { display: inline-block; will-change: transform; }
+
+/* ---- marquee band ---- */
+.marquee {
+  overflow: hidden;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  border-block: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.marquee__track { display: inline-flex; will-change: transform; }
+
+.marquee__run {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem);
+  padding-inline-end: clamp(1.25rem, 3vw, 3rem);
+}
+
+.marquee__word {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--color-ink-strong);
+}
+
+.marquee__word--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink-strong);
+}
+
+.marquee__star {
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  color: var(--color-accent);
+}
+
+/* Without the motion script the band still loops, just at a steady pace. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(.has-motion) .marquee__track { animation: marquee-fallback 40s linear infinite; }
+  .marquee[data-reverse] .marquee__track { animation-direction: reverse; }
+  @keyframes marquee-fallback { to { transform: translateX(-50%); } }
+}
+
+/* ---- cursor follower (fine pointers only; JS adds .has-cursor) ---- */
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-curtain);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: -1.125rem 0 0 -1.125rem;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: difference;
+  transition: width var(--dur-short) var(--ease-out), height var(--dur-short) var(--ease-out),
+              margin var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out),
+              opacity var(--dur-short) var(--ease-out);
+}
+
+:root.has-cursor .cursor { opacity: 1; }
+.cursor[data-state="hidden"] { opacity: 0 !important; }
+
+.cursor[data-state="link"] {
+  width: 4rem;
+  height: 4rem;
+  margin: -2rem 0 0 -2rem;
+  background: var(--color-accent);
+}
+
+.cursor[data-state="view"] {
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: -3.25rem 0 0 -3.25rem;
+  background: var(--color-accent);
+  mix-blend-mode: normal;
+}
+
+.cursor__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-paper);
+}
+
+/* ---- scroll meter ---- */
+.meter {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: var(--z-sticky);
+  display: none;
+  align-items: baseline;
+  gap: 0.15em;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  pointer-events: none;
+}
+
+.meter__value { font-size: var(--text-md); color: var(--color-ink-strong); }
+
+.scrollbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: calc(var(--z-sticky) + 1);
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@media (min-width: 60rem) {
+  .meter { display: inline-flex; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor, .meter, .scrollbar { display: none; }
+}

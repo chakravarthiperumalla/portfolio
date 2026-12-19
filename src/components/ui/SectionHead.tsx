@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { SplitText } from './SplitText'
 
 type Props = {
   /** First line — set in ink. */
@@ -19,8 +20,8 @@ export function SectionHead({ lead, trail, children, aside }: Props) {
     <div className="sechead">
       <div className="sechead__main">
         <h2 className="sechead__title">
-          <span className="sechead__lead">{lead}</span>{' '}
-          <span className="sechead__trail">{trail}</span>
+          <SplitText className="sechead__lead" text={lead} />{' '}
+          <SplitText className="sechead__trail" text={trail} />
         </h2>
         {children ? <p className="lede sechead__lede">{children}</p> : null}
       </div>
