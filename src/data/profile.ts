@@ -18,8 +18,8 @@ export const profile: Profile = {
   /** The poster word. Long enough to span the fold, and it is his own. */
   posterWord: 'Chakravarthi',
   /** Typed one after another in the hero. */
-  roles: ['Freelance Web Developer', 'Full Stack Developer', 'App Developer'],
-  title: 'Freelance Web Developer',
+  roles: ['Co-founder, PV Colab', 'SaaS Product Builder', 'Full Stack Developer'],
+  title: 'Co-founder of PV Colab & Full Stack Developer',
   location: 'Hyderabad, India',
   email: 'perumalla.chakravarthi83@gmail.com',
   phone: '+91 96182 27556',
@@ -38,17 +38,18 @@ export const profile: Profile = {
 }
 
 export const hero = {
-  headline: 'I build the website your business actually runs on.',
-  lede: 'Freelance web and app developer in Hyderabad. I take a business from a domain name to a live, working product — the public site, the dashboard behind it, the database, and the deployment that keeps it up.',
+  headline: 'I build products that businesses run on — and some I run myself.',
+  lede: 'Full stack developer and co-founder of PV Colab, Hyderabad. I think like an owner, not a contractor: I take an idea from a domain name to a live product — the site customers see, the dashboard behind it, the database, payments and the deployment that keeps it up. Then I hand it over in a state you can actually run.',
 }
 
 /**
- * The two figures under the portrait. Both are countable and both are on this
- * page: two clients, two live sites. They go up when that stops being true.
+ * The figures under the portrait. Every one is countable on this page:
+ * four client case studies, two products of my own. Update when that changes.
  */
 export const heroStats: Stat[] = [
-  { value: '2', label: 'Satisfied clients' },
-  { value: '2', label: 'Projects delivered' },
+  { value: '4', label: 'Client projects' },
+  { value: '2', label: 'Own products' },
+  { value: '6', label: 'Products built' },
 ]
 
 /** The one-line stack strip under the fold. */
@@ -57,6 +58,7 @@ export const stack = [
   'TypeScript',
   'Node',
   'Hono',
+  'FastAPI',
   'Prisma',
   'PostgreSQL',
   'Cloudflare',
@@ -64,8 +66,8 @@ export const stack = [
 ] as const
 
 /**
- * What a client can actually hire me for. Two services, because two is what I
- * deliver end to end — a longer list would be a menu, not a commitment.
+ * What a client can actually hire me for. Each one is backed by something
+ * shipped further down the page — a longer list would be a menu, not a commitment.
  */
 export const services: Service[] = [
   {
@@ -92,6 +94,19 @@ export const services: Service[] = [
       'In-app messaging, notifications and membership tiers',
       'Payments and billing, with invoices that reconcile',
       'Privacy controls enforced on the server, not just hidden in the UI',
+    ],
+  },
+  {
+    id: 'saas',
+    title: 'SaaS & Product Builds',
+    summary:
+      'Your idea, built the way I build my own products — with the business model in the code. Plans, renewals, invoices and an admin panel that runs the operation, not just a pretty front page.',
+    includes: [
+      'Product scoping that starts from how the business makes money',
+      'Subscription plans, renewals, payment gateway and numbered invoices',
+      'Admin panel for orders, customers, fulfilment and revenue',
+      'Multi-tenant accounts — companies, teams, roles',
+      'Launch support: hosting quote, running costs and handover docs',
     ],
   },
 ]

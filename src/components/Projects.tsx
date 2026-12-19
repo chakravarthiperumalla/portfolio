@@ -7,8 +7,9 @@ export function Projects() {
     <section className="section projects-section" id="work">
       <div className="page">
         <SectionHead lead="Client" trail="Work">
-          Two businesses, two live sites, both built end to end by me. Open a case study for the
-          problem it answers, what is actually built, and how it is put together.
+          Four businesses, each built end to end by me — PV Colab, the agency I co-founded, a
+          matrimony platform, a building-materials shop and an NFC business-card company. Open a
+          case study for the problem, what is actually built, and how it is put together.
         </SectionHead>
       </div>
 

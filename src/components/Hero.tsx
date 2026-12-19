@@ -69,7 +69,7 @@ export function Hero() {
                   <img
                     className="portrait__img"
                     src={profile.photoPath}
-                    alt={`${profile.name}, freelance web developer, Hyderabad`}
+                    alt={`${profile.name}, founder and full stack developer, Hyderabad`}
                     width={593}
                     height={1090}
                     /* LCP element — never lazy-loaded. */
@@ -80,11 +80,11 @@ export function Hero() {
                 </picture>
               )}
               <span className="portrait__badge" aria-hidden="true">
-                <span className="portrait__badge-text">Available for freelance</span>
+                <span className="portrait__badge-text">Taking new projects</span>
               </span>
             </figure>
 
-            {/* The only thing under the photograph: two countable figures.
+            {/* The only thing under the photograph: countable figures.
                 dt precedes dd as the spec requires; the cell reverses them
                 visually so the number reads first. */}
             <dl className="scorecard">

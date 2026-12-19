@@ -54,9 +54,11 @@ export function ProjectRow({ project, index }: Props) {
             >
               {open ? 'Close the case study' : 'Read the case study'}
             </button>
-            <a className="link" href={project.site} target="_blank" rel="noreferrer noopener">
-              Visit {project.domain}
-            </a>
+            {project.site ? (
+              <a className="link" href={project.site} target="_blank" rel="noreferrer noopener">
+                Visit {project.domain}
+              </a>
+            ) : null}
           </div>
         </div>
 
@@ -101,11 +103,13 @@ export function ProjectRow({ project, index }: Props) {
               ) : null}
             </div>
 
-            <p className="case__links">
-              <a className="link" href={project.site} target="_blank" rel="noreferrer noopener">
-                Visit {project.domain}
-              </a>
-            </p>
+            {project.site ? (
+              <p className="case__links">
+                <a className="link" href={project.site} target="_blank" rel="noreferrer noopener">
+                  Visit {project.domain}
+                </a>
+              </p>
+            ) : null}
           </div>
         </div>
       </div>

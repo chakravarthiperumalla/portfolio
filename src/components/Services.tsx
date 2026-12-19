@@ -19,8 +19,8 @@ export function Services() {
             </a>
           }
         >
-          Two services, taken end to end — design through database through deployment. Both of
-          the sites below were delivered this way, by one person.
+          Taken end to end — design through database through deployment, by one person who
+          answers for all of it. Every project below was delivered this way.
         </SectionHead>
 
         <div className="services">

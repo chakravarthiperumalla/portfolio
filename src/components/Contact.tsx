@@ -43,9 +43,9 @@ export function Contact() {
             Let’s build <em>something that holds up.</em>
           </h2>
           <p className="lede contact__lede">
-            Available for freelance web and app development. Tell me what the business needs to
-            do and I will tell you what it takes. The fastest route is a call; everything else
-            below works too.
+            Taking on new web, app and SaaS projects. Tell me what the business needs to do and I
+            will tell you what it takes — and I will build it like it is my own product. The
+            fastest route is a call; everything below works too.
           </p>
 
           <dl className="channels">

@@ -58,8 +58,27 @@ export type Project = {
   contribution: string
   /** Honest build state. Rendered verbatim. */
   status?: string
-  /** The live site. Every project here has one — that is the point. */
-  site: string
+  /** The live site, when there is a public one to link. */
+  site?: string
+}
+
+/** A product I founded and build myself — not client work. */
+export type Product = {
+  id: string
+  name: string
+  /** Category line, e.g. "NFC business card SaaS". */
+  category: string
+  tagline: string
+  blurb: string
+  highlights: string[]
+  tech: string[]
+  /** Honest build state. Rendered verbatim. */
+  status: string
+  /** Screenshot of the real product; without one the card draws its own sketch. */
+  image?: { webp: string; jpg: string; alt: string }
+  /** Live demo, when there is one. */
+  site?: string
+  siteLabel?: string
 }
 
 export type Service = {

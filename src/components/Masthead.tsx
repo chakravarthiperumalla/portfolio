@@ -5,7 +5,11 @@ import { Logo } from './ui/Logo'
 const sections = [
   { href: '#services', label: 'Services' },
   { href: '#work', label: 'Work' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#products', label: 'Products' },
+  /* Goes to the same place as the "Hire me" action at the end of the rail.
+     On a narrow phone the rail cannot hold both, and the one that gets
+     dropped is the plain link, not the call to action. */
+  { href: '#contact', label: 'Contact', duplicatesCta: true },
 ]
 
 /**
@@ -37,7 +41,7 @@ export function Masthead() {
           </a>
           <ul className="railnav__list">
             {sections.map((section) => (
-              <li key={section.href}>
+              <li key={section.href} data-duplicates-cta={section.duplicatesCta || undefined}>
                 <a className="railnav__link" href={section.href}>
                   {section.label}
                 </a>
