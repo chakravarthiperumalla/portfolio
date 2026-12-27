@@ -21,26 +21,6 @@ export type Profile = {
   contactPhotoWebp: string
 }
 
-export type DiagramNode = {
-  id: string
-  label: string
-  /** `edge` renders as an input/output terminal, `store` as a datastore. */
-  kind?: 'step' | 'edge' | 'store' | 'model'
-  note?: string
-}
-
-export type DiagramLane = {
-  /** Optional grouping caption drawn above the lane. */
-  caption?: string
-  nodes: DiagramNode[]
-}
-
-export type Architecture = {
-  /** One sentence describing what the diagram shows. Never decorative. */
-  summary: string
-  lanes: DiagramLane[]
-}
-
 export type Project = {
   id: string
   name: string
@@ -54,7 +34,6 @@ export type Project = {
   /** Bullet list of what is actually built. */
   features: string[]
   tech: string[]
-  architecture: Architecture
   contribution: string
   /** Honest build state. Rendered verbatim. */
   status?: string

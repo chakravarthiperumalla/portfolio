@@ -37,37 +37,6 @@ export const projects: Project[] = [
       'Drizzle',
       'Cloudflare R2',
     ],
-    architecture: {
-      summary:
-        'A single Worker routes by hostname to three surfaces, all backed by the same Neon database, private R2 bucket and Durable Object chat rooms.',
-      lanes: [
-        {
-          caption: 'Visitors',
-          nodes: [
-            { id: 'pub', label: 'Public visitor', kind: 'edge' },
-            { id: 'staff', label: 'Agency staff', kind: 'edge' },
-            { id: 'client', label: 'Client user', kind: 'edge' },
-          ],
-        },
-        {
-          caption: 'Edge',
-          nodes: [
-            { id: 'worker', label: 'Cloudflare Worker', note: 'Hono · host routing' },
-            { id: 'ssr', label: 'Server-rendered pages', note: 'public host' },
-            { id: 'spa', label: 'Dashboard + portal', note: 'same-origin bundles' },
-          ],
-        },
-        {
-          caption: 'Backing services',
-          nodes: [
-            { id: 'db', label: 'Neon PostgreSQL', kind: 'store', note: 'Drizzle schema' },
-            { id: 'r2', label: 'Private R2', kind: 'store', note: 'client files' },
-            { id: 'do', label: 'Durable Objects', note: 'realtime project rooms' },
-            { id: 'mail', label: 'Resend + Turnstile', kind: 'edge' },
-          ],
-        },
-      ],
-    },
     contribution:
       'Co-founder of PV Colab and its sole developer — the host-routing architecture, the database schema and migrations, all three front ends, the permission model, the realtime chat layer and the deployment pipeline.',
     site: 'https://pvcolab.com',
@@ -93,36 +62,6 @@ export const projects: Project[] = [
       'Google account sign-in and linking for members who do have email',
     ],
     tech: ['React', 'Vite', 'TypeScript', 'Express', 'Prisma', 'Neon PostgreSQL', 'Cloudflare'],
-    architecture: {
-      summary:
-        'The React client talks to one origin; the Express API applies every privacy rule in the query before the row ever reaches the response.',
-      lanes: [
-        {
-          caption: 'Client',
-          nodes: [
-            { id: 'member', label: 'Member', kind: 'edge', note: 'phone + password' },
-            { id: 'web', label: 'React · Vite', note: 'served from Cloudflare' },
-          ],
-        },
-        {
-          caption: 'API',
-          nodes: [
-            { id: 'api', label: 'Express API' },
-            { id: 'auth', label: 'OTP + session' },
-            { id: 'gate', label: 'Visibility rules', note: 'applied in the query' },
-            { id: 'media', label: 'Photograph storage', kind: 'store' },
-          ],
-        },
-        {
-          caption: 'Data',
-          nodes: [
-            { id: 'prisma', label: 'Prisma' },
-            { id: 'neon', label: 'Neon PostgreSQL', kind: 'store', note: 'pooled + direct' },
-            { id: 'out', label: 'Only permitted fields', kind: 'edge' },
-          ],
-        },
-      ],
-    },
     contribution:
       'Sole developer — the data model and migrations, the authentication and privacy layers, the matching and messaging features, the React client, and the Cloudflare and Render deployment.',
     site: 'https://kesarikalyanam.com',
@@ -148,34 +87,6 @@ export const projects: Project[] = [
       'Runs entirely on free tiers — the only bill is the domain',
     ],
     tech: ['HTML', 'JavaScript', 'Supabase', 'Cloudflare Workers', 'WhatsApp deep links'],
-    architecture: {
-      summary:
-        'Static pages on a Cloudflare Worker read the catalogue from Supabase; enquiries leave through WhatsApp, edits come in through the admin panel.',
-      lanes: [
-        {
-          caption: 'People',
-          nodes: [
-            { id: 'cust', label: 'Customer', kind: 'edge', note: 'Telugu / English' },
-            { id: 'owner', label: 'Shop owner', kind: 'edge', note: 'admin panel' },
-          ],
-        },
-        {
-          caption: 'Edge',
-          nodes: [
-            { id: 'cf', label: 'Cloudflare Worker', note: 'static site · auto-deploy' },
-            { id: 'list', label: 'Enquiry list', note: 'built in the browser' },
-            { id: 'admin', label: '/peruadmin', note: 'noindex · auth' },
-          ],
-        },
-        {
-          caption: 'Services',
-          nodes: [
-            { id: 'sb', label: 'Supabase', kind: 'store', note: 'products · photos · auth' },
-            { id: 'wa', label: 'WhatsApp', kind: 'edge', note: 'enquiry to the shop' },
-          ],
-        },
-      ],
-    },
     contribution:
       'Sole developer — the bilingual front end, the WhatsApp enquiry flow, the Supabase schema and admin panel, the Cloudflare deployment, domain and SEO setup, and the owner’s handover guide.',
     site: 'https://pullayyagaricementkottu.com',
@@ -201,36 +112,6 @@ export const projects: Project[] = [
       'Password, email-code and Google sign-in; photo and PDF uploads to Cloudflare R2',
     ],
     tech: ['React', 'TypeScript', 'Three.js', 'FastAPI', 'PostgreSQL', 'Razorpay', 'Cloudflare R2'],
-    architecture: {
-      summary:
-        'A React storefront on Vercel hands API and profile routes to a FastAPI backend, which owns accounts, orders, subscriptions and the public profile pages.',
-      lanes: [
-        {
-          caption: 'People',
-          nodes: [
-            { id: 'buyer', label: 'Card buyer', kind: 'edge' },
-            { id: 'tap', label: 'Anyone who taps', kind: 'edge', note: 'NFC → profile link' },
-            { id: 'ops', label: 'Admin', kind: 'edge', note: 'orders · fulfilment' },
-          ],
-        },
-        {
-          caption: 'Front end',
-          nodes: [
-            { id: 'site', label: 'React · Three.js', note: 'landing · shop · dashboard' },
-            { id: 'prof', label: 'Public profile', note: 'server-rendered' },
-          ],
-        },
-        {
-          caption: 'Backend',
-          nodes: [
-            { id: 'api', label: 'FastAPI', note: 'auth · shop · admin' },
-            { id: 'pg', label: 'PostgreSQL', kind: 'store', note: 'SQLAlchemy' },
-            { id: 'r2', label: 'Cloudflare R2', kind: 'store', note: 'photos · PDFs' },
-            { id: 'pay', label: 'Razorpay', kind: 'edge' },
-          ],
-        },
-      ],
-    },
     contribution:
       'Sole developer — the 3D marketing site, the shop and checkout, the FastAPI backend and data model, the admin and fulfilment pipeline, corporate accounts, invoicing, and the hosting quote and handover documents for the client.',
   },

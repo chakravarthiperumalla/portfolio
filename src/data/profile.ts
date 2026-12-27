@@ -18,7 +18,7 @@ export const profile: Profile = {
   /** The poster word. Long enough to span the fold, and it is his own. */
   posterWord: 'Chakravarthi',
   /** Typed one after another in the hero. */
-  roles: ['Co-founder, PV Colab', 'SaaS Product Builder', 'Full Stack Developer'],
+  roles: ['SaaS Product Builder', 'Full Stack Developer'],
   title: 'Co-founder of PV Colab & Full Stack Developer',
   location: 'Hyderabad, India',
   email: 'perumalla.chakravarthi83@gmail.com',

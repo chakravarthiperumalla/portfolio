@@ -80,25 +80,14 @@ you should never need to touch a component.
 
 ```
 src/data/profile.ts     name, roles, contact, hero copy, the three role claims
-src/data/projects.ts    the three featured projects, incl. architecture diagrams
+src/data/projects.ts    client projects and own products
 src/data/record.ts      skills, experience, education, certifications, side repos
 src/data/techIcons.ts   brand marks for the marquee (generated — see below)
 src/types.ts            the shapes those three files must satisfy
 ```
 
-Adding a fourth featured project means appending one object to `projects` — the
-alternating layout, the diagram and the case-study disclosure all follow from
-the data.
-
-The architecture diagrams are described declaratively as `lanes` of `nodes`.
-A node's `kind` picks its rail treatment:
-
-| `kind` | Rail | Means |
-| --- | --- | --- |
-| `step` *(default)* | solid grey | an ordinary processing stage |
-| `edge` | solid accent, tinted fill | an input or output boundary |
-| `model` | double accent | a language-model call |
-| `store` | dashed | a datastore |
+Adding a client project means appending one object to `projects` and putting
+`<id>.mp4` (1280 × 800, silent) and `<id>-poster.webp` in `public/work/`.
 
 ---
 
@@ -121,7 +110,7 @@ src/
     Practice.tsx            one row per role, each naming its evidence
     Projects.tsx            section wrapper
     ProjectRow.tsx          one alternating diptych row + case-study disclosure
-    ui/Diagram.tsx          renders an Architecture into a flow figure
+    ui/SiteVideo.tsx        plays a project's website recording while on screen
     ui/SectionHead.tsx      the two-tone heading used by every section
     ui/RoleTyper.tsx        types the three roles one after another in the hero
     ui/Logo.tsx             the C monogram, drawn as a CSS mask
@@ -207,7 +196,7 @@ and tenure badges — all three would have meant inventing content.
   display face and is only ever used oversized and uppercase.
 - **Body** IBM Plex Sans — all prose, and every heading Anton is too heavy for.
 - **Outlier** JetBrains Mono — one role only: the machine register (labels, technical
-  tags, architecture-diagram nodes).
+  tags, the browser-frame address bar).
 
 Three families is the ceiling and this uses exactly three. Colour is OKLCH throughout;
 spacing is a 4 pt scale with role names. Every value is a token in `tokens.css`, and no

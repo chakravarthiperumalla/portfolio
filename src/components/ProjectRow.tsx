@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import type { Project } from '../types'
 import { useReveal } from '../hooks/useReveal'
-import { Diagram } from './ui/Diagram'
+import { SiteVideo } from './ui/SiteVideo'
 import { SplitText } from './ui/SplitText'
 
 type Props = {
@@ -10,8 +10,8 @@ type Props = {
 }
 
 /**
- * One diptych row per client site: the narrative on one side, the architecture
- * on the other, with direction alternating down the page. The full case study
+ * One diptych row per client site: the narrative on one side, the website
+ * playing on the other, with direction alternating down the page. The full case study
  * opens in place rather than on a separate route, so a prospective client never
  * leaves the document.
  */
@@ -64,7 +64,7 @@ export function ProjectRow({ project, index }: Props) {
         </div>
 
         <div className="project__figure parallax" style={{ ['--i' as string]: 1 }}>
-          <Diagram architecture={project.architecture} title={project.id} />
+          <SiteVideo id={project.id} name={project.name} address={project.domain} />
         </div>
       </div>
 

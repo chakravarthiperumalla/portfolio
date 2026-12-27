@@ -8,8 +8,8 @@ export function Projects() {
       <div className="page">
         <SectionHead lead="Client" trail="Work">
           Four businesses, each built end to end by me — PV Colab, the agency I co-founded, a
-          matrimony platform, a building-materials shop and an NFC business-card company. Open a
-          case study for the problem, what is actually built, and how it is put together.
+          matrimony platform, a building-materials shop and an NFC business-card company. Watch
+          each site play, or open its case study for the problem and what is actually built.
         </SectionHead>
       </div>
 

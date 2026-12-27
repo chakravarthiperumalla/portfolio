@@ -123,6 +123,43 @@
   align-items: start;
 }
 
+/* Exactly as wide as the poster word. */
+.hero__name {
+  width: max-content;
+  margin-inline: auto;
+}
+
+.cofounder {
+  position: relative;
+  z-index: var(--z-raised);
+  margin-bottom: var(--space-md);
+  text-align: end;
+}
+
+.cofounder .label { display: block; }
+
+.cofounder__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--color-ink-strong);
+}
+
+/* Beside the portrait it takes no height, and the two words stack so they fit
+   between the shoulder and the edge. The portrait gives up a little room. */
+@media (min-width: 60rem) {
+  .cofounder { height: 0; margin: 0; top: -0.75rem; }
+  .cofounder__name { width: min-content; margin-inline-start: auto; }
+  .hero__aside .portrait { left: -2.5rem; }
+}
+
+/* Room for one line between the shoulder and the last letter. */
+@media (min-width: 90rem) {
+  .cofounder__name { width: auto; }
+}
+
 .hero__greeting {
   color: var(--color-accent-ink);
 }
@@ -598,120 +635,55 @@
 }
 
 /* ==================================================================
-   Architecture diagram · hand-built, explanatory
+   Site video · the real website playing in a browser frame
    ================================================================== */
 
-.diagram {
+.sitevideo {
   margin: 0;
-  padding: var(--space-lg);
-  border: var(--rule-hair) solid var(--color-rule);
-  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--rule-hair) solid var(--color-rule-strong);
+  border-radius: 0.6rem;
   background: var(--color-paper-2);
 }
 
-.diagram__lanes {
-  display: grid;
-  gap: var(--space-lg);
-}
-
-/* Wide viewports read the lanes in two columns so the pipeline stays beside
-   the prose it explains instead of running twice its height. */
-@media (min-width: 60rem) {
-  .diagram__lanes {
-    display: block;
-    columns: 2;
-    column-gap: var(--space-md);
-  }
-
-  .diagram__lane {
-    break-inside: avoid;
-    margin-bottom: var(--space-lg);
-  }
-
-  .diagram__lane:last-child {
-    margin-bottom: 0;
-  }
-}
-
-.diagram__lane-caption {
-  margin-bottom: var(--space-xs);
-}
-
-.diagram__nodes {
-  display: grid;
-  gap: var(--space-xs);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: none;
-}
-
-/* One border per level: the figure is the container, so a node is defined by
-   its rail and its surface, not by a second box drawn inside the first. */
-.diagram__node {
-  position: relative;
-  padding: var(--space-xs) var(--space-sm);
-  padding-inline-start: var(--space-md);
-  border: 0;
-  border-inline-start: var(--rule-heavy) solid var(--color-rule-strong);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: var(--color-paper);
-}
-
-/* The rail continues through the gap, so consecutive nodes read as one flow. */
-.diagram__node + .diagram__node::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: calc(var(--rule-heavy) * -1);
-  top: calc(var(--space-xs) * -1);
-  width: var(--rule-heavy);
-  height: var(--space-xs);
-  background: var(--color-rule-strong);
-}
-
-.diagram__node[data-kind="edge"] {
-  border-inline-start-color: var(--color-accent);
-  background: var(--color-accent-wash);
-}
-
-.diagram__node[data-kind="model"] {
-  border-inline-start-color: var(--color-accent);
-  border-inline-start-style: double;
-  border-inline-start-width: 5px;
-}
-
-.diagram__node[data-kind="store"] {
-  border-inline-start-style: dashed;
-  border-inline-start-width: 4px;
-}
-
-.diagram__label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--color-ink-strong);
-  overflow-wrap: anywhere;
-}
-
-.diagram__note {
-  display: block;
-  margin-top: 2px;
+.sitevideo__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-inline: var(--space-sm);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
-  line-height: 1.45;
   color: var(--color-muted);
-  overflow-wrap: anywhere;
 }
 
-.diagram__caption {
-  margin-top: var(--space-lg);
-  padding-top: var(--space-sm);
-  border-top: var(--rule-hair) solid var(--color-rule);
-  font-size: var(--text-sm);
-  line-height: 1.55;
-  color: var(--color-muted);
+.sitevideo__dots { display: inline-flex; gap: 0.35rem; }
+.sitevideo__dots i { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--color-rule-strong); }
+
+.sitevideo__address {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sitevideo__toggle {
+  min-height: 44px;
+  padding-inline: var(--space-xs);
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-accent-ink);
+  cursor: pointer;
+}
+
+.sitevideo__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+
+/* The website is the evidence, so it takes the wide half on every row. */
+@media (min-width: 60rem) {
+  .project__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .project__grid.diptych--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
 /* ==================================================================

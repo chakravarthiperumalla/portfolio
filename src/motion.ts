@@ -75,7 +75,7 @@ export function initMotion(): () => void {
       })
 
     /* ---- 5. Media opens from a smaller window as it scrolls into view ---- */
-    gsap.utils.toArray<HTMLElement>('.contact__figure, .diagram').forEach((el) => {
+    gsap.utils.toArray<HTMLElement>('.contact__figure, .sitevideo').forEach((el) => {
       gsap.fromTo(
         el,
         { clipPath: 'inset(14% 12% 14% 12% round 12px)' },
@@ -149,8 +149,9 @@ export function initMotion(): () => void {
       /* Re-read what sits under the pointer: on move, and on scroll, since
          scrolling changes the element under a still mouse. */
       const sense = () => {
+        if (px < 0) return // the mouse has not moved yet
         const target = document.elementFromPoint(px, py)
-        const view = target?.closest('.project__figure, .product__visual')
+        const view = target?.closest('.product__visual')
         const link = target?.closest('a, button, .chip')
         ring.dataset.state = view ? 'view' : link ? 'link' : ''
         if (label) label.textContent = view ? 'Explore' : ''

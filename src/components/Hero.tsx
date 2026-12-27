@@ -15,9 +15,17 @@ export function Hero() {
 
   return (
     <section className="hero reveal" id="top" ref={ref}>
-      <p className="hero__poster parallax" aria-hidden="true">
-        <PosterName word={profile.posterWord} />
-      </p>
+      <div className="hero__name">
+        <p className="hero__poster parallax" aria-hidden="true">
+          <PosterName word={profile.posterWord} />
+        </p>
+
+        {/* Shares the name's box, so it stays under its last letters at any width. */}
+        <p className="cofounder">
+          <span className="label">Co-founder</span>
+          <span className="cofounder__name">PV Colab</span>
+        </p>
+      </div>
 
       <div className="page hero__body">
         <div className="hero__grid">
